@@ -1,3 +1,5 @@
+{{ config(tags=['h4']) }}
+
 with sales as (
     select
         count(distinct s.CurrencyKey) as CurrencyCount,
