@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: h4_product_input
+    columns:
+      - name: ProductKey
+        data_tests:
+          - not_null
+      - name: SalesYear
+        data_tests:
+          - not_null
+      - name: ProductCategory
+        data_tests:
+          - not_null
+
+  - name: h4_inventory_input
+    columns:
+      - name: SnapshotDate
+        data_tests:
+          - not_null
+      - name: ProductCategory
+        data_tests:
+          - not_null
+
+  - name: mart_h4_category_summary
+    columns:
+      - name: ProductCategory
+        data_tests:
+          - not_null
+      - name: SnapshotDate
+        data_tests:
+          - not_null
+
