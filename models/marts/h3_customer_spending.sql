@@ -6,7 +6,7 @@ SELECT
     SUM(s.sales_amount) AS total_spending,
     SUM(s.sales_quantity) AS total_quantity,
     COUNT(*) AS transaction_count
-FROM {{ source('contoso', 'DimCustomer') }} c
+FROM {{ ref('stg_contoso_dim_customer') }} c
 INNER JOIN {{ ref('stg_contoso__fact_online_sales') }} s
     ON c.CustomerKey = s.customer_key
 GROUP BY
