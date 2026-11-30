@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: ml_customer_snapshots
+    description: >
+      **Müşteri satın alma tahmini – özellik tablosu.**
+      Her satır bir müşteri × kesim tarihi (cutoff, 2008-01 – 2009-12 arası her ayın 1'i).
+      Özellikler yalnızca cutoff öncesindeki FactOnlineSales siparişlerinden, etiket cutoff dahil
+      sonraki 30 günden hesaplanır; böylece veri sızıntısı önlenir.
+
+      **Hedef:** label_no_purchase_30d (1 = önümüzdeki 30 günde alışveriş yapmadı).
+      Müşterilerin ~%70–80'i her ay zaten alışveriş yaptığı için model azınlık ve iş açısından
+      değerli olan "alışveriş yapmayacak" sınıfına odaklanır.
+
+      **Ayrım (zamana göre):** train 2008-01 – 2009-06 · valid 2009-07 – 09 · test 2009-10 – 12.
+      2007 yalnızca geçmiş özellikler için kullanıldı; H1 analizinde FactOnlineSales 2007 verisi
+      FactSales ile uyumsuz bulunduğu için etiket olarak kullanılmadı.
+
+      **Not:** tenure_days, orders_total ve sales_total tabloda var ama modelde kullanılmıyor;
+      tüm müşteriler 2007 başından beri var olduğu için bu sütunlar müşteri davranışından çok
+      takvimi ölçüyor. Model: notebooks/musteri_satin_alma_tahmini.ipynb
+    columns:
+      - name: cutoff
+        description: "Kesim tarihi. Özellikler bu tarihten önce, etiket bu tarih ve sonraki 29 gün."
+        data_tests: [not_null]
+      - name: customer_key
+        description: "Müşteri anahtarı (FactOnlineSales.CustomerKey)."
+        data_tests: [not_null]
+      - name: label_purchase_30d
+        description: "1 = cutoff'tan sonraki 30 günde en az bir online sipariş verdi."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: label_no_purchase_30d
+        description: "Modelin hedefi. 1 = sonraki 30 günde alışveriş yapmadı."
+        data_tests: [not_null]
+      - name: recency_days
+        description: "Cutoff'tan önceki son alışverişten bu yana geçen gün."
+        data_tests: [not_null]
+      - name: avg_days_between_orders
+        description: "Müşterinin normal sipariş aralığı (gün)."
+      - name: orders_30d
+        description: "Son 30 gündeki sipariş sayısı."
+      - name: orders_31_90d
+        description: "31–90 gün önceki sipariş sayısı; orders_30d ile birlikte yavaşlamayı gösterir."
+      - name: promo_share_90d
+        description: "Son 90 günde promosyonlu satır payı."
+      - name: return_rate_90d
+        description: "Son 90 günde iade edilen adet / satın alınan adet."
+      - name: split
+        description: "train / valid / test (zamana göre)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['train', 'valid', 'test']
