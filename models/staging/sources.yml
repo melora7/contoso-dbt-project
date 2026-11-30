@@ -14,3 +14,4 @@ sources:
       - name: DimSalesTerritory
       - name: DimPromotion
       - name: DimProduct
+      - name: DimCustomer
