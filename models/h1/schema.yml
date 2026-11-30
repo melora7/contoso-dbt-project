@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_h1_fact_sales
+    description: "FactSales icin kanal etiketi, ay, promosyon bayragi ve kar (adet x UnitCost). channelKey=2 satirlari 'Online (FactSales)' olarak ayri etiketlenir."
+    columns:
+      - name: channel_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Mağaza', 'Online (FactSales)', 'Katalog', 'Reseller']
+      - name: month
+        tests: [not_null]
+
+  - name: stg_h1_fact_online_sales
+    description: "FactOnlineSales satirlari. SalesQuantity=0 iade kaydidir (line_count=0)."
+    columns:
+      - name: month
+        tests: [not_null]
+
+  - name: stg_h1_product
+    description: "Urun -> alt kategori -> kategori hiyerarsisi."
+    columns:
+      - name: ProductKey
+        tests: [unique, not_null]
+
+  - name: mart_h1_sales_monthly
+    description: >
+      H1 ana ozet tablosu. Grain: ay x kanal grubu x kategori x unknown-urun bayragi x promosyon bayragi.
+      Iki online kaynak (FactSales kanal 2 ve FactOnlineSales) ayri channel_group olarak tutulur ve
+      ASLA toplanmaz. Kar = SalesAmount - adet x UnitCost.
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: channel_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Mağaza', 'Online (FactSales)', 'Online (FactOnlineSales)', 'Katalog', 'Reseller']
+      - name: source_table
+        tests:
+          - accepted_values:
+              values: ['FactSales', 'FactOnlineSales']
+      - name: category
+        description: "DimProduct'ta karsiligi olmayan 284 urun 'Unknown' kategorisine duser (satislarin ~%5,8'i)."
+        tests: [not_null]
+
+  - name: mart_h1_dashboard_yoy
+    description: "Looker Studio icin ay x kanal (Magaza, Online FactSales, Online FactOnlineSales) ozeti: satis, kar, yoy_pct, margin_pct. 2007 ayleri icin yoy_pct NULL."
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: channel_group
+        tests:
+          - accepted_values:
+              values: ['Mağaza', 'Online (FactSales)', 'Online (FactOnlineSales)']
+
+seeds:
+  - name: h1_test_results_2008_2009
+    description: "H1 istatistik testi sonuclari (h1_tests.py --start 2008-01): buyume farki, trend, marj farki, korelasyon. Online iki kaynak ayri satirlarda."

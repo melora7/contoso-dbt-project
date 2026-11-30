@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: contoso_raw
+    description: "Kaggle Cleaned Contoso Dataset - BigQuery'ye yuklenmis ham tablolar"
+    database: autonomous-yeti-515708-e4   # BigQuery proje ID
+    schema: contoso_analysis              # BigQuery dataset
+    tables:
+      - name: FactSales
+        description: "Magaza, online, katalog, reseller satislari (3.406.089 satir). channelKey: 1=Magaza, 2=Online, 3=Katalog, 4=Reseller"
+        columns:
+          - name: SalesKey
+            tests: [unique, not_null]
+      - name: FactOnlineSales
+        description: "Online siparis satirlari (12.627.608 satir). SalesQuantity=0 olan satirlar iade kaydidir."
+        columns:
+          - name: OnlineSalesKey
+            tests: [unique, not_null]
+      - name: DimProduct
+        columns:
+          - name: ProductKey
+            tests: [unique, not_null]
+      - name: DimProductSubcategory
+      - name: DimProductCategory
