@@ -2,32 +2,82 @@ version: 2
 
 models:
   - name: h4_product_input
+    description: "H4 satışları: ürün, yıl, kategori ve para birimi düzeyi."
+    config:
+      materialized: view
+      tags: [h4]
     columns:
       - name: ProductKey
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
       - name: SalesYear
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
       - name: ProductCategory
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
 
   - name: h4_inventory_input
+    description: "Ortak haftalık stok kaynağı ve kayıt bazında stok yeterliliği."
+    config:
+      materialized: view
+      tags: [h4]
     columns:
       - name: SnapshotDate
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
       - name: ProductCategory
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
+
+  - name: int_h4_product_categories
+    description: "Ürün başına tek ve dolu kategori eşlemesi."
+    config:
+      materialized: view
+      tags: [h4]
+
+  - name: mart_h4_category_performance
+    description: "Kategori ve para birimi bazında gelir, brüt kâr, marj, Pareto, iade ve indirim."
+    config:
+      materialized: view
+      tags: [h4]
+
+  - name: mart_h4_category_yearly
+    description: "Kategori ve para birimi bazında yıllık gelir ve ardışık yıl büyümesi."
+    config:
+      materialized: view
+      tags: [h4]
+
+  - name: mart_h4_inventory_risk
+    description: "Son stok tarihinde kategori bazında stok yeterliliği."
+    config:
+      materialized: view
+      tags: [h4]
 
   - name: mart_h4_category_summary
+    description: "Kategori performansı, dönem büyümesi ve son stok görünümünün birleşimi."
+    config:
+      materialized: view
+      tags: [h4]
     columns:
       - name: ProductCategory
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
       - name: SnapshotDate
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                tags: [h4]
 
