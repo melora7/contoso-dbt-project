@@ -1,0 +1,33 @@
+test,source,estimate,ci_low,ci_high,p_value,n,note
+Ortalama aylik YoY buyume (%),Store,-12.85382199843187,-16.379920740188787,-9.190644230151621,,12,bootstrap GA
+Ortalama aylik YoY buyume (%),Online(FactSales),1.642125460985597,-0.9796170792497599,4.25863747607563,,12,bootstrap GA
+Ortalama aylik YoY buyume (%),Online(FactOnlineSales),0.932072086150837,-1.6545778383810323,3.5637454219940525,,12,bootstrap GA
+"YoY buyume farki (online-magaza, puan)",Online(FactSales),14.49594745941747,12.329614244200238,16.731480682169163,0.00048828125,12,Wilcoxon p; t-test p=9.773e-08; online>magaza ay orani=100%
+YoY buyume farki 2009,Online(FactSales),14.49594745941747,12.24338889909082,16.73205573006081,0.00048828125,12,online>magaza ay orani=100%
+"YoY buyume farki (online-magaza, puan)",Online(FactOnlineSales),13.78589408458271,11.508488661047945,16.198742671809995,0.00048828125,12,Wilcoxon p; t-test p=2.89e-07; online>magaza ay orani=100%
+YoY buyume farki 2009,Online(FactOnlineSales),13.78589408458271,11.452250663331757,16.154087573038225,0.00048828125,12,online>magaza ay orani=100%
+log(online/magaza) yillik degisim (%),Online(FactSales),16.51964962295289,14.000406689797718,19.094564155364036,8.430811604398514e-12,24,df=19
+log(online/magaza) yillik degisim (%),Online(FactOnlineSales),15.48187823496605,12.35354522661578,18.697315458776487,1.160679552469901e-09,24,df=19
+"Yillik buyume (log-dogrusal trend, %)",Store,-12.741170260504052,-15.649492953793997,-9.73257145525579,7.839821436483874e-08,24,df=19
+"Yillik buyume (log-dogrusal trend, %)",Online(FactSales),1.673682677549504,-1.499610781715277,4.949207117407628,0.28692911536982857,24,df=19
+"Yillik buyume (log-dogrusal trend, %)",Online(FactOnlineSales),0.7681355090208397,-2.3041074895348235,3.936991341541485,0.610942645171735,24,df=19
+"Marj farki (online-magaza, puan)",Online(FactSales),-0.3423708267164036,-0.45606722889126644,-0.22157883223692465,3.0159950256347656e-05,24,t-test p=1.124e-05
+"Marj farki (online-magaza, puan)",Online(FactOnlineSales),-3.9151549920113613,-4.9077151318775885,-3.029304601248557,1.1920928955078125e-07,24,t-test p=4.04e-08
+"Urun-ay esli marj farki (tum satirlar), agirliksiz",Online(FactSales),-0.06076527518978136,-0.06989035284046849,-0.051605220885589415,,52429,2388 urun
+"Urun-ay esli marj farki (tum satirlar), magaza satisi agirlikli",Online(FactSales),-0.040717819172104104,-0.05397926190363481,-0.027434315360898853,,52429,2388 urun
+"Urun-ay esli marj farki (tum satirlar), agirliksiz",Online(FactOnlineSales),-4.072803338084381,-4.1048760123812,-4.0414689553124985,,52429,2388 urun
+"Urun-ay esli marj farki (tum satirlar), magaza satisi agirlikli",Online(FactOnlineSales),-3.779903215962751,-3.83437219797623,-3.725712338176492,,52429,2388 urun
+"Urun-ay esli marj farki (sadece promosyonsuz), agirliksiz",Online(FactSales),-1.0226425923084556e-16,-1.6568693772857395e-16,-3.705094683783321e-17,,29321,2388 urun
+"Urun-ay esli marj farki (sadece promosyonsuz), magaza satisi agirlikli",Online(FactSales),-9.936236203623308e-17,-2.327878225199613e-16,3.0348832678761295e-17,,29321,2388 urun
+"Urun-ay esli marj farki (sadece promosyonsuz), agirliksiz",Online(FactOnlineSales),3.004921361285509e-17,-8.025643750654855e-17,1.3148163264180055e-16,,29321,2388 urun
+"Urun-ay esli marj farki (sadece promosyonsuz), magaza satisi agirlikli",Online(FactOnlineSales),2.0123819373815307e-17,-1.4601597392409316e-16,1.7508478641087544e-16,,29321,2388 urun
+"Urun-ay esli marj farki (sadece promosyonlu), agirliksiz",Online(FactSales),-0.012887742299568924,-0.027080716193636764,0.002307960446782422,,50156,2388 urun
+"Urun-ay esli marj farki (sadece promosyonlu), magaza satisi agirlikli",Online(FactSales),-0.01935127497752867,-0.038752472376743216,0.0017596584925960504,,50156,2388 urun
+"Urun-ay esli marj farki (sadece promosyonlu), agirliksiz",Online(FactOnlineSales),-5.7955586537652,-5.837747364958201,-5.7522548597652925,,50156,2388 urun
+"Urun-ay esli marj farki (sadece promosyonlu), magaza satisi agirlikli",Online(FactOnlineSales),-5.53329382388711,-5.602806302331373,-5.46586106173863,,50156,2388 urun
+"Spearman: online payi vs magaza satisi (SEVIYE, trend dahil)",Online(FactSales),-0.5878260869565216,,,0.002521783303087143,24,trend nedeniyle sahte korelasyon riski
+Pearson: online vs magaza (trend+mevsim arindirilmis artiklar),Online(FactSales),0.7858181981965724,0.5599114423081591,0.9029750116796473,5.353987275005699e-06,24,
+Pearson: online vs magaza YoY buyume,Online(FactSales),0.781493656137894,0.3764138116924069,0.9357230449477564,0.002682242714686596,12,
+"Spearman: online payi vs magaza satisi (SEVIYE, trend dahil)",Online(FactOnlineSales),-0.3417391304347826,,,0.1021667212081825,24,trend nedeniyle sahte korelasyon riski
+Pearson: online vs magaza (trend+mevsim arindirilmis artiklar),Online(FactOnlineSales),0.4141406977944175,0.01289892028718746,0.7005083797105507,0.044227208642888045,24,
+Pearson: online vs magaza YoY buyume,Online(FactOnlineSales),0.7493358755849653,0.3078037394708491,0.9253117399750664,0.005024710799079868,12,
