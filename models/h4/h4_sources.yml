@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: contoso_shared
+    database: autonomous-yeti-515708-e4
+    schema: contoso_analysis
+    tables:
+      - name: stg_FactSales_clean
+      - name: stg_FactInventory_clean
+      - name: stg_DimProduct_clean
+      - name: mart_product_analysis
+      - name: mart_inventory_weekly
