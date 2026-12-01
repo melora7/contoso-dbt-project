@@ -33,6 +33,7 @@ models:
           - accepted_values:
               arguments:
                 values: [0, 1]
+                quote: false
       - name: label_no_purchase_30d
         description: "Modelin hedefi. 1 = sonraki 30 günde alışveriş yapmadı."
         data_tests: [not_null]
