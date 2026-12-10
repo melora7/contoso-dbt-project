@@ -1,4 +1,5 @@
 # Contoso Retail: dbt Analytics Project
+**Portfolio:** [https://m-portfolio-3b3t.onrender.com](https://YOUR-SITE.onrender.com) · **Live dashboard:** [Looker Studio report](https://datastudio.google.com/reporting/009feeb5-0e4c-41aa-a6ff-f7834075f83d)
 
 Team project analyzing the Contoso Retail dataset with dbt, BigQuery, Python and Looker Studio. We tested business hypotheses on sales channels, promotions and customer spending, and built a model that predicts customer inactivity risk.
 
